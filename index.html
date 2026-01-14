@@ -1,0 +1,169 @@
+<html>
+<head>
+    <title>Assignment 1.1</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400&display=swap');
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-image: url('https://cdn.dribbble.com/userupload/41977776/file/original-9f7cb2bb13045eda37b5ae60c13d80f1.gif');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center; 
+        }
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 50px;
+            margin-top: 50px;
+            text-shadow: 2px 2px 5px black;
+        }
+        .menu {
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+        .my-btn {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+        .my-btn:hover {
+            background-color: white;
+            color: black;
+        }
+        .box {
+            background-color: rgba(20, 20, 20, 0.6);
+            width: 80%;
+            margin: 0 auto;
+            border-radius: 20px;
+            border: 2px solid white;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .img-part {
+            flex: 1;
+            padding: 20px;
+        }
+        .img-part img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+        .text-part {
+            flex: 1;
+            text-align: left;
+            padding: 20px;
+        }
+        .text-part h2 {
+            font-family: 'Montserrat', sans-serif;
+            border-bottom: 2px solid white;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .text-part p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .active-btn {
+            background-color: white !important;
+            color: #e84393 !important;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Ideal Parts of My Dining Room</h1>
+
+    <div class="menu">
+        <button id="btn1" class="my-btn" onclick="changeContent('chairs')">CHAIRS</button>
+        <button id="btn2" class="my-btn" onclick="changeContent('table')">TABLE</button>
+        <button id="btn3" class="my-btn" onclick="changeContent('plants')">PLANTS</button>
+        <button id="btn4" class="my-btn" onclick="changeContent('art')">ART</button>
+    </div>
+    <div class="box">
+        <div class="img-part">
+            <img id="mainImage" src="def.png">
+        </div>
+        <div class="text-part">
+            <h2 id="mainTitle">Welcome to My Dream Dining Room!</h2>
+            <p id="mainText">
+                I love eating very much, that is why I decided to create this website as I always spend most of my time in the kitchen and in the dining room!
+            </p>
+        </div>
+    </div>
+    <script>
+        var currentSelection = "";
+
+        function changeContent(type) {
+            var img = document.getElementById('mainImage');
+            var title = document.getElementById('mainTitle');
+            var txt = document.getElementById('mainText');
+            
+            var b1 = document.getElementById('btn1');
+            var b2 = document.getElementById('btn2');
+            var b3 = document.getElementById('btn3');
+            var b4 = document.getElementById('btn4');
+
+            if (currentSelection == type) {
+                img.src = "def.png";
+                title.innerHTML = "Welcome to My Dream Dining Room!";
+                txt.innerHTML = "I love eating very much, that is why I decided to create this website as I always spend most of my time in the kitchen and in the dining room!";
+                
+                b1.classList.remove("active-btn");
+                b2.classList.remove("active-btn");
+                b3.classList.remove("active-btn");
+                b4.classList.remove("active-btn");
+                
+                currentSelection = "";
+            } 
+            else {
+                currentSelection = type;
+
+                b1.classList.remove("active-btn");
+                b2.classList.remove("active-btn");
+                b3.classList.remove("active-btn");
+                b4.classList.remove("active-btn");
+
+                if (type == 'chairs') {
+                    img.src = "chair.png";
+                    title.innerHTML = "The Chairs";
+                    txt.innerHTML = "I would like chairs similar to this image, because they look very well cushioned and very soft. Perfect for long dinners and conversations with family and friends.";
+                    b1.classList.add("active-btn");
+                } 
+                else if (type == 'table') {
+                    img.src = "tbl.png";
+                    title.innerHTML = "The Table";
+                    txt.innerHTML = "As the center of the dining room, the table should be made of strong wood, and should be large enough to accommodate a large group of people comfortably.";
+                    b2.classList.add("active-btn");
+                }
+                else if (type == 'plants') {
+                    img.src = "plnts.png";
+                    title.innerHTML = "The Plants";
+                    txt.innerHTML = "Although not that connected to eating, plants help me to be more calm and collected so to not worry when eating.";
+                    b3.classList.add("active-btn");
+                }
+                else if (type == 'art') {
+                    img.src = "art.png";
+                    title.innerHTML = "The Art";
+                    txt.innerHTML = "Similarly to plants I would like to have some art in the dining room, because it can add a touch of beauty to the space.";
+                    b4.classList.add("active-btn");
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
